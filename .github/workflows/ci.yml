@@ -1,14 +1,14 @@
-name: CI
+name: Staging & PR Checks
 
 on:
   push:
-    branches: [main, staging]
+    branches: [staging]
   pull_request:
     branches: [main, staging]
 
 jobs:
   check:
-    name: Typecheck, Test & App Builds
+    name: Typecheck, Test & Frontend Checks
     runs-on: ubuntu-latest
 
     steps:
@@ -46,11 +46,6 @@ jobs:
           pnpm --filter @echo/web build
           pnpm --filter @echo/landing build
           pnpm --filter @echo/desktop build:ui
-
-      - name: Build & zip Chrome extension
-        run: |
-          pnpm --filter @echo/extension build
-          pnpm --filter @echo/extension zip
 
   rust-check:
     name: Desktop Rust Check
