@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main, staging]
+
+jobs:
+  check:
+    name: Typecheck, Test & App Builds
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck packages and apps
+        run: |
+          pnpm --filter @echo/types typecheck
+          pnpm --filter @echo/core typecheck
+          pnpm --filter @echo/ui typecheck
+          pnpm --filter @echo/web typecheck
+          pnpm --filter @echo/landing typecheck
+          pnpm --filter @echo/desktop typecheck
+
+      - name: Run unit tests
+        run: pnpm --filter @echo/core test
+
+      - name: Build web, landing & desktop UI
+        run: |
+          pnpm --filter @echo/web build
+          pnpm --filter @echo/landing build
+          pnpm --filter @echo/desktop build:ui
+
+      - name: Build & zip Chrome extension
+        run: |
+          pnpm --filter @echo/extension build
+          pnpm --filter @echo/extension zip
+
+  rust-check:
+    name: Desktop Rust Check
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build desktop frontend for Tauri context
+        run: pnpm --filter @echo/desktop build:ui
+
+      - name: Cargo check
+        run: cargo check --manifest-path apps/desktop/src-tauri/Cargo.toml

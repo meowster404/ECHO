@@ -1,0 +1,63 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Build outputs
+dist/
+build/
+out/
+.wxt/
+.output/
+*.tsbuildinfo
+
+# Tauri & Rust
+apps/desktop/src-tauri/target/
+src-tauri/target/*
+src-tauri/target/
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.deb
+.rust/
+.cargo-local/
+
+# Packages & archives
+*.zip
+*.echo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Testing & Coverage
+coverage/
+
+# Turbo
+.turbo/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary
+*.tmp
+*.temp

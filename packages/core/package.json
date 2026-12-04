@@ -1,0 +1,49 @@
+{
+  "name": "@echo/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "types": "./src/index.ts"
+    },
+    "./capture": {
+      "import": "./src/capture/index.ts",
+      "types": "./src/capture/index.ts"
+    },
+    "./processor": {
+      "import": "./src/processor/index.ts",
+      "types": "./src/processor/index.ts"
+    },
+    "./privacy": {
+      "import": "./src/privacy/index.ts",
+      "types": "./src/privacy/index.ts"
+    },
+    "./archive": {
+      "import": "./src/archive/index.ts",
+      "types": "./src/archive/index.ts"
+    },
+    "./storage": {
+      "import": "./src/storage/index.ts",
+      "types": "./src/storage/index.ts"
+    }
+  },
+  "scripts": {
+    "test": "vitest run --reporter=dot",
+    "test:watch": "vitest --reporter=dot",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@echo/types": "workspace:*",
+    "dexie": "^4.0.10",
+    "jszip": "^3.10.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

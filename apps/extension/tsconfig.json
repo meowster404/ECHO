@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@echo/types": ["../../packages/types/src/index.ts"],
+      "@echo/core": ["../../packages/core/src/index.ts"],
+      "@echo/core/*": ["../../packages/core/src/*.ts"]
+    }
+  },
+  "include": ["src", ".wxt/types"]
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://echo.dev/format/manifest.v1.json",
+  "title": "ECHO Session Manifest",
+  "description": "Root manifest for a .echo debugging session archive (format version 1.0.0)",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "sessionId",
+    "createdAt",
+    "durationMs",
+    "application",
+    "environment",
+    "recording",
+    "counts",
+    "files",
+    "checksums",
+    "privacy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "echo",
+      "description": "Magic identifier for the ECHO format"
+    },
+    "formatVersion": {
+      "const": "1.0.0",
+      "description": "Semantic version of the .echo format"
+    },
+    "sessionId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Globally unique session identifier"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when the session was created"
+    },
+    "durationMs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total recording duration in milliseconds"
+    },
+    "application": {
+      "type": "object",
+      "required": ["url", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL where the recording was started"
+        },
+        "title": {
+          "type": "string",
+          "description": "Page title at recording start"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["browser", "browserVersion", "os", "platform"],
+      "properties": {
+        "browser": { "type": "string" },
+        "browserVersion": { "type": "string" },
+        "os": { "type": "string" },
+        "platform": { "type": "string" }
+      }
+    },
+    "recording": {
+      "type": "object",
+      "required": ["dom", "console", "network", "screenshots"],
+      "properties": {
+        "dom": { "type": "boolean" },
+        "console": { "type": "boolean" },
+        "network": { "type": "boolean" },
+        "screenshots": { "type": "boolean" }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["rrwebEvents", "consoleEvents", "networkEvents", "screenshots"],
+      "properties": {
+        "rrwebEvents": { "type": "integer", "minimum": 0 },
+        "consoleEvents": { "type": "integer", "minimum": 0 },
+        "networkEvents": { "type": "integer", "minimum": 0 },
+        "screenshots": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Relative paths of all files in the archive"
+    },
+    "checksums": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "SHA-256 hex digests keyed by relative file path"
+    },
+    "privacy": {
+      "type": "object",
+      "required": ["inputsMasked", "privateElementsBlocked", "sensitiveHeadersRedacted"],
+      "properties": {
+        "inputsMasked": { "type": "boolean" },
+        "privateElementsBlocked": { "type": "boolean" },
+        "sensitiveHeadersRedacted": { "type": "boolean" }
+      }
+    }
+  }
+}
